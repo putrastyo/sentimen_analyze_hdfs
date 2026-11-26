@@ -12,7 +12,7 @@ HDFS_HOST = "hdfs://localhost:9000"
 SILVER_PATH = f"{HDFS_HOST}/data/mandiri_sentiment_v2/silver_unified.parquet"
 GOLD_PATH   = f"{HDFS_HOST}/data/mandiri_sentiment_v2/gold_sentiment.parquet"
 
-# Konfigurasi PostgreSQL (sesuaikan password user postgres lokalmu)
+# Konfigurasi PostgreSQL
 DB_USER = "postgres"
 DB_PASS = "postgres"
 DB_HOST = "localhost"
@@ -38,7 +38,7 @@ print(f"Membaca {total_rows} baris dari Silver Layer...")
 num_partitions = 8 if not torch.cuda.is_available() else 4
 df_repartitioned = df_silver.repartition(num_partitions)
 
-# Skema output setelah ditambah kolom sentiment & confidence
+# Skema output
 gold_schema = StructType(df_silver.schema.fields + [
     StructField("sentiment", StringType(), False),
     StructField("confidence", DoubleType(), False)
